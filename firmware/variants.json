@@ -1,0 +1,66 @@
+{
+ "sketch": "sketch/pid_line/pid_line.ino",
+ "board": "arduino:avr:uno (arduino-cli, core 1.8.8)",
+ "variants": [
+  {
+   "id": "kit",
+   "label": "Kit sketch as written (P only)",
+   "knobs": {
+    "KP": "25",
+    "KD": "0",
+    "KI": "0",
+    "BASE_SPEED": "140",
+    "DT": "10"
+   },
+   "startOffsetM": 0.0,
+   "flash": 2908,
+   "ram": 35,
+   "hex": "firmware/kit.hex"
+  },
+  {
+   "id": "pd",
+   "label": "PD from the tuning log",
+   "knobs": {
+    "KP": "40",
+    "KD": "150",
+    "KI": "0",
+    "BASE_SPEED": "140",
+    "DT": "10"
+   },
+   "startOffsetM": 0.0,
+   "flash": 2910,
+   "ram": 35,
+   "hex": "firmware/pd.hex"
+  },
+  {
+   "id": "demoP",
+   "label": "D-DEMO, P only",
+   "knobs": {
+    "KP": "80",
+    "KD": "0",
+    "KI": "0",
+    "BASE_SPEED": "220",
+    "DT": "80"
+   },
+   "startOffsetM": 0.02,
+   "flash": 2908,
+   "ram": 35,
+   "hex": "firmware/demoP.hex"
+  },
+  {
+   "id": "demoPD",
+   "label": "D-DEMO, P + D",
+   "knobs": {
+    "KP": "80",
+    "KD": "150",
+    "KI": "0",
+    "BASE_SPEED": "220",
+    "DT": "80"
+   },
+   "startOffsetM": 0.02,
+   "flash": 2910,
+   "ram": 35,
+   "hex": "firmware/demoPD.hex"
+  }
+ ]
+}

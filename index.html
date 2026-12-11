@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteamX line follower - browser simulator (real Uno firmware)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="view">
+    <canvas id="c3d"></canvas>
+    <div id="hud">
+      <div id="status">loading...</div>
+      <div class="cams">
+        <button data-cam="follow" class="on">Follow</button><button data-cam="top">Top</button><button data-cam="orbit">Orbit</button>
+      </div>
+    </div>
+    <div id="help">drag = rotate, wheel = zoom, right-drag = pan (Top / Orbit). Keys: Space play/pause, R reset, 1-4 variant, L lesson mode.</div>
+  </div>
+  <aside id="panel">
+    <header>
+      <div class="brand">SteamX <span>L2 S15</span></div>
+      <h1>PID line follower</h1>
+      <p class="sub">The <b>real Arduino Uno firmware</b> (kit sketch compiled for the Uno) runs on an emulated ATmega328P and drives the LEGO robot.</p>
+    </header>
+    <section id="lesson">
+      <div class="goal">
+        <div class="goalhead">Goal</div>
+        <div class="goaltext">Finish a lap staying within <b>10 mm</b> of the tape.</div>
+        <div id="goalstate" class="goalstate">Press Upload to start</div>
+      </div>
+      <div id="sliders"></div>
+      <div class="presets"><span class="muted small">Start from:</span> <span id="presets"></span></div>
+      <div id="dtline" class="mono small muted"></div>
+      <button id="upload" class="primary big">Upload + run ▶</button>
+      <div id="dirtymsg" class="small"></div>
+      <div class="small muted">Upload writes your values into the <b>real kit firmware</b> (the S15 sketch compiled for the Uno) and restarts the robot - like changing the line <span class="mono">const float KP = 25;</span> and uploading. Change ONE value per test and write it in your tuning log.</div>
+      <button id="copylink" class="small">Copy link to these values</button>
+    </section>
+    <section>
+      <label>Sketch variant
+        <select id="variant"></select>
+      </label>
+      <div id="knobs" class="mono"></div>
+      <div class="row">
+        <button id="play" class="primary">Play</button>
+        <button id="reset">Reset</button>
+        <span class="seg" id="speed"><button data-s="0.5">x0.5</button><button data-s="1" class="on">x1</button><button data-s="2">x2</button></span>
+      </div>
+      <div class="row small">
+        <label class="file">Load my own .hex<input type="file" id="hexfile" accept=".hex"></label>
+        <span id="hexname" class="muted"></span>
+      </div>
+    </section>
+    <section>
+      <h2>Lap timer <span class="muted">(simulator ground truth)</span></h2>
+      <div class="grid4">
+        <div><div class="k">time</div><div class="v" id="t">0.00</div></div>
+        <div><div class="k">this lap</div><div class="v" id="cur">-</div></div>
+        <div><div class="k">last lap</div><div class="v" id="last">-</div></div>
+        <div><div class="k">best (laps)</div><div class="v" id="best">-</div></div>
+      </div>
+      <div class="small">sensor bar <b id="off">0</b> mm from the tape centre (tape half width 9.5 mm) <span id="warn"></span></div>
+      <div class="small muted">real-time factor <b id="rtf">-</b></div>
+    </section>
+    <section>
+      <h2>Line sensors <span class="muted">TCRT5000, A0 left -> A3 right</span></h2>
+      <div id="sensors"></div>
+    </section>
+    <section>
+      <h2>Motors <span class="muted">L298N: what the firmware writes</span></h2>
+      <div id="motors"></div>
+      <div id="pins" class="mono small"></div>
+    </section>
+    <section>
+      <h2>Serial Monitor <span class="muted">(emulated UART)</span></h2>
+      <pre id="serial"></pre>
+    </section>
+    <footer class="small muted">
+      Real: the firmware (.hex from arduino-cli, run by <a href="https://github.com/wokwi/avr8js">avr8js</a>, 16 MHz, timers, ADC, UART).
+      Modelled: motors, wheels, sensors (estimates: 0.44 m/s at PWM 255, 0.1 s lag, deadband 30).
+      <a href="https://github.com/SteamX-Development-test/web-sim-line-follower">Source + README</a>
+    </footer>
+  </aside>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

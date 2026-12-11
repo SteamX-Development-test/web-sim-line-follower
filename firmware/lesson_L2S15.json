@@ -1,0 +1,93 @@
+{
+ "lesson": "L2S15",
+ "title": "L2 S15 - PID line follower: tune KP, KD, BASE_SPEED",
+ "hex": "firmware/lesson_L2S15_template.hex",
+ "crc32": 960499226,
+ "sketch": "sketch/pid_line/pid_line.ino (unchanged); sim build copy: knob lines const -> volatile globals",
+ "goalMm": 10,
+ "knobs": {
+  "KP": {
+   "type": "float32",
+   "flash": 2996,
+   "ram": 262,
+   "size": 4,
+   "template": 25,
+   "min": 0,
+   "max": 150,
+   "step": 5,
+   "why": "sketch start 25; lesson tuning path 40; D-demo 80; bench-test fallback 120; KP 0 = open-loop demo"
+  },
+  "KD": {
+   "type": "float32",
+   "flash": 2992,
+   "ram": 258,
+   "size": 4,
+   "template": 150,
+   "min": 0,
+   "max": 250,
+   "step": 10,
+   "why": "sketch comment: start 0, then 60, 100, 150; up to 250 so students can see too much D"
+  },
+  "BASE_SPEED": {
+   "type": "int16",
+   "flash": 2990,
+   "ram": 256,
+   "size": 2,
+   "template": 140,
+   "min": 0,
+   "max": 255,
+   "step": 5,
+   "why": "sketch comment \"both wheels on a straight (0-255)\"; lesson uses 140, 180, 220"
+  },
+  "DT": {
+   "type": "int16",
+   "flash": 3000,
+   "ram": 266,
+   "size": 2,
+   "template": 10,
+   "min": 10,
+   "max": 100,
+   "step": 10,
+   "why": "sketch 10 ms; D-demo 80 ms; lesson bench fallback 100 ms (presets / URL only, no slider)"
+  }
+ },
+ "presets": [
+  {
+   "id": "kit",
+   "label": "Kit sketch",
+   "KP": 25,
+   "KD": 0,
+   "BASE_SPEED": 140,
+   "DT": 10,
+   "offsetMm": 0
+  },
+  {
+   "id": "pd",
+   "label": "Tuned PD",
+   "KP": 40,
+   "KD": 150,
+   "BASE_SPEED": 140,
+   "DT": 10,
+   "offsetMm": 0
+  },
+  {
+   "id": "demoP",
+   "label": "D-demo P",
+   "KP": 80,
+   "KD": 0,
+   "BASE_SPEED": 220,
+   "DT": 80,
+   "offsetMm": 20
+  },
+  {
+   "id": "demoPD",
+   "label": "D-demo PD",
+   "KP": 80,
+   "KD": 150,
+   "BASE_SPEED": 220,
+   "DT": 80,
+   "offsetMm": 20
+  }
+ ],
+ "note": "flash = __data_load_start + (symbol - __data_start) from avr-nm; template bytes verified at build"
+}
