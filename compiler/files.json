@@ -1,0 +1,40 @@
+{
+ "version": "694fae9c8b00",
+ "toolchain": "avr-gcc-15.2.0-pcbkit-4",
+ "files": {
+  "NOTICE.json": {
+   "bytes": 1066
+  },
+  "avr-as.js": {
+   "bytes": 756054
+  },
+  "avr-ld.js": {
+   "bytes": 1173924
+  },
+  "cc1plus.js": {
+   "bytes": 127477
+  },
+  "cc1plus.wasm": {
+   "bytes": 18558493,
+   "gz": true,
+   "gzBytes": 6543791
+  },
+  "ctags.js": {
+   "bytes": 500502
+  },
+  "index.html": {
+   "bytes": 5148
+  },
+  "manifest.json": {
+   "bytes": 1248
+  },
+  "objcopy.js": {
+   "bytes": 693440
+  },
+  "uno-sdk.bin": {
+   "bytes": 8368050,
+   "gz": true,
+   "gzBytes": 1380146
+  }
+ }
+}

@@ -38,6 +38,19 @@
       <div class="small muted">Upload writes your values into the <b>real kit firmware</b> (the S15 sketch compiled for the Uno) and restarts the robot - like changing the line <span class="mono">const float KP = 25;</span> and uploading. Change ONE value per test and write it in your tuning log.</div>
       <button id="copylink" class="small">Copy link to these values</button>
     </section>
+    <section id="codesec">
+      <details id="codepanel">
+        <summary><b>Edit the code</b> <span class="muted small">- change the sketch, compile it in this browser, run it</span></summary>
+        <div class="small muted codeintro">This is the S15 kit sketch. <b>Compile + run</b> turns it into real Uno firmware right here (the same kind of compiler as the Arduino IDE) and uploads it to the robot. Grey lines with a lock are the <b>pin map</b>: they match how the robot is wired, so they can't be changed.</div>
+        <div id="editor"></div>
+        <div class="row">
+          <button id="compile" class="primary">Compile + run ▶</button>
+          <button id="resetcode">Reset to kit code</button>
+        </div>
+        <div id="cstatus" class="small"></div>
+        <ul id="cerrors"></ul>
+      </details>
+    </section>
     <section>
       <label>Sketch variant
         <select id="variant"></select>
@@ -81,6 +94,8 @@
       Real: the firmware (.hex from arduino-cli, run by <a href="https://github.com/wokwi/avr8js">avr8js</a>, 16 MHz, timers, ADC, UART).
       Modelled: motors, wheels, sensors (estimates: 0.44 m/s at PWM 255, 0.1 s lag, deadband 30).
       <a href="https://github.com/SteamX-Development-test/web-sim-line-follower">Source + README</a>
+      <br>In-browser compiler: avr-gcc 15.2.0 + binutils 2.45 (GPL-3.0) built for WebAssembly by PCBKit, ArduinoCore-avr 1.8.8 and libraries (LGPL-2.1 and others) -
+      <a href="compiler/">licences + complete sources</a>.
     </footer>
   </aside>
 </div>

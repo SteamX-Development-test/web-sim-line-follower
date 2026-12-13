@@ -89,3 +89,27 @@ button.big.dirty { background: #ffb020; border-color: #ffb020; }
   .cams button { padding: 6px 8px; }
   #help { display: none; }
 }
+
+/* ---------- code panel (T24: in-browser compiler) ---------- */
+body.code #panel { width: 540px; }
+#codepanel summary { cursor: pointer; padding: 4px 0; font-size: 15px; }
+.codeintro { margin: 6px 0; }
+#editor { border: 1px solid #2d5378; border-radius: 6px; overflow: hidden; background: #fff; color: #111; }
+#editor .cm-editor { max-height: 55vh; }
+#editor .cm-scroller { overflow: auto; }
+#editor .cm-locked { background: #e3e7ec; color: #555; }
+#editor .cm-locked::after { content: " \1F512"; font-size: 11px; }
+#editor .cm-errline { background: #ffd9d2; }
+#compile { min-height: 44px; font-size: 15px; }
+#resetcode { min-height: 44px; }
+#cstatus { margin-top: 6px; min-height: 1.2em; }
+#cstatus.ok { color: #6be39a; }
+#cstatus.bad { color: #ff8a65; font-weight: 700; }
+#cerrors { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+#cerrors li { margin-bottom: 6px; cursor: pointer; }
+#cerrors .hint { color: #c5d3e0; display: block; }
+@media (max-width: 800px) {
+  body.code #panel { width: 100%; }
+  body.code #view { height: 40vh; }
+  #editor .cm-editor { max-height: 60vh; }
+}

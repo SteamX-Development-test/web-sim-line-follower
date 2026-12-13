@@ -1,0 +1,6 @@
+{
+  "recipe": "https://github.com/pcbkit-io/toolchain/tree/main/avr (build.sh in the pinned Emscripten 4.0.22 image)",
+  "sources": "https://github.com/pcbkit-io/toolchain/releases/tag/avr-gcc-15.2.0-pcbkit-4: gcc-15.2.0, binutils-2.45, gmp-6.3.0, mpfr-4.2.1, mpc-1.3.1, avr-libc-2.2.1, ArduinoCore-avr 1.8.8, ATTinyCore 1.5.2, the Arduino libraries and Arduino ctags 5.8-arduino11 as their projects publish them (sources.txt: their SHA-256), beside the files built from them",
+  "license": "GCC, binutils: GPL-3.0-or-later (libgcc: with the GCC Runtime Library Exception); GMP, MPFR, MPC: LGPL-3.0-or-later; avr-libc: BSD-3-Clause; ArduinoCore-avr, ATTinyCore, Servo, LiquidCrystal: LGPL-2.1-or-later; Adafruit GFX, SSD1306, SHT31: BSD; Adafruit BusIO, LedControl: MIT; Adafruit NeoPixel: LGPL-3.0; Sensirion Core and SCD4x: BSD-3-Clause; Arduino ctags: GPL-2.0. Their licence texts are in the SDK (/sysroot/licenses) and in the release.",
+  "qualification": "Built from pinned published sources; the complete corresponding sources are published with the build."
+}
