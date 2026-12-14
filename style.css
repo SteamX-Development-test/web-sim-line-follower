@@ -129,6 +129,27 @@ body.codefull #expandcode { background: #19c3e6; color: #07121d; font-weight: 70
 #cerrors { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
 #cerrors li { margin-bottom: 6px; cursor: pointer; }
 #cerrors .hint { color: #c5d3e0; display: block; }
+/* T26 progress bar: named stages, real numbers; stripes only inside a stage that has no byte/step count */
+#cprog { margin-top: 8px; padding: 8px 10px; border: 1px solid #2a4258; border-radius: 8px; background: #0d1b28; }
+#cprog[hidden] { display: none; }
+#cstages { display: flex; gap: 4px; list-style: none; margin: 0 0 6px; padding: 0; font-size: 12px; }
+#cstages li { flex: 1 1 0; text-align: center; padding: 3px 2px; border-radius: 5px; background: #16283a; color: #7f93a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cstages li.now { background: #19c3e6; color: #07121d; font-weight: 700; }
+#cstages li.done { background: #1d5a3a; color: #bff3d2; }
+#cstages li.done::before { content: "\2713 "; }
+#cstages li.err { background: #8a2f1f; color: #fff; font-weight: 700; }
+#cstages li.err::before { content: "\2717 "; }
+#cbar { position: relative; height: 12px; border-radius: 6px; background: #1c3044; overflow: hidden; }
+#cbarfill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #19c3e6; border-radius: 6px; transition: width .15s linear; }
+#cbarfill.indet { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 8px, transparent 8px 16px); background-size: 22.6px 22.6px; animation: cstripe .8s linear infinite; }
+@keyframes cstripe { from { background-position: 0 0; } to { background-position: 22.6px 0; } }
+#cprog.ok #cbarfill { background: #2bb673; }
+#cprog.bad #cbarfill { background: #e0533a; }
+#cprogtext { margin-top: 5px; font-size: 14px; color: #dbe7f2; }
+#cprog.ok #cprogtext { color: #6be39a; font-weight: 700; }
+#cprog.bad #cprogtext { color: #ff8a65; font-weight: 700; }
+#compile:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 420px) { #cstages li { font-size: 11px; } }
 @media (max-width: 800px) {
   body.code #panel { width: 100%; }
   body.code #view { height: 40vh; }

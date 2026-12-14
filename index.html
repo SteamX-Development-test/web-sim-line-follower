@@ -54,6 +54,13 @@ if (/[?&]lesson=L2S16(&|$)/i.test(location.search)) location.replace('sumo.html'
           <button id="resetcode">Reset to kit code</button>
           <button id="downloadcode">Download my code ⬇</button>
         </div>
+        <div id="cprog" hidden role="status" aria-live="polite">
+          <ol id="cstages">
+            <li data-s="download">1 Download</li><li data-s="prepare">2 Prepare</li><li data-s="compile">3 Compile</li><li data-s="upload">4 Upload</li><li data-s="done">5 Done</li>
+          </ol>
+          <div id="cbar"><div id="cbarfill"></div></div>
+          <div id="cprogtext"></div>
+        </div>
         <div id="cstatus" class="small"></div>
         <ul id="cerrors"></ul>
       </details>
