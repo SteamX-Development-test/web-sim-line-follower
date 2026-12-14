@@ -1,0 +1,59 @@
+{
+ "source": "examples/sumobot_v14/project.py",
+ "parts_placed": 140,
+ "bodies": {
+  "body": {
+   "raw_triangles": 405846,
+   "visible_full": 239455,
+   "triangles": 25429,
+   "bbox_min_m": [
+    -0.0639,
+    -0.076,
+    -0.0
+   ],
+   "bbox_max_m": [
+    0.1473,
+    0.076,
+    0.0761
+   ]
+  },
+  "wheel_left": {
+   "tyre_radius_mm": 21.33,
+   "wheel_centre_y_mm": 66.0,
+   "tyre_bottom_mm": 0.27,
+   "raw_triangles": 9630,
+   "visible_full": 7940,
+   "triangles": 2574,
+   "bbox_min_m": [
+    -0.0213,
+    0.028,
+    0.0003
+   ],
+   "bbox_max_m": [
+    0.0213,
+    0.0769,
+    0.0429
+   ]
+  },
+  "wheel_right": {
+   "tyre_radius_mm": 21.33,
+   "wheel_centre_y_mm": -66.0,
+   "tyre_bottom_mm": 0.27,
+   "raw_triangles": 9630,
+   "visible_full": 7939,
+   "triangles": 2578,
+   "bbox_min_m": [
+    -0.0213,
+    -0.0769,
+    0.0003
+   ],
+   "bbox_max_m": [
+    0.0213,
+    -0.028,
+    0.0429
+   ]
+  }
+ },
+ "glb_bytes": 1544132,
+ "total_triangles": 30581
+}

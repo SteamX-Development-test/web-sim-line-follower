@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteamX L2 S16 sumo - browser simulator (real Uno firmware)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sumo">
+<div id="app">
+  <div id="view">
+    <canvas id="c3d"></canvas>
+    <div id="hud">
+      <div id="status">loading...</div>
+      <div class="cams">
+        <button data-cam="top" class="on">Top</button><button data-cam="follow">Follow</button><button data-cam="orbit">Orbit</button>
+      </div>
+    </div>
+    <div id="banner"></div>
+    <div id="help">drag = rotate, wheel = zoom (Top / Orbit). Keys: Space play/pause, R reset, N new start (die), A / B robot.</div>
+  </div>
+  <aside id="panel">
+    <header>
+      <div class="brand">SteamX <span>L2 S16</span></div>
+      <h1>Sumo challenge: box-out run</h1>
+      <p class="sub">The <b>real S16 sketch</b> (sumo_fsm.ino, compiled for the Uno) runs on an emulated ATmega328P in each robot. Ring, shoebox and pushing use a physics engine.</p>
+    </header>
+    <section>
+      <div class="goal">
+        <div class="goalhead">Box-out run (S16 rules box)</div>
+        <div class="goaltext">Box <b>fully</b> out = <b>3 points</b>, +1 under 20 s. Robot touches the floor outside = <b>0</b>. Max 60 s; the sketch waits 5 s first.</div>
+        <div id="goalstate" class="goalstate">Press Play (= switch on, step back)</div>
+      </div>
+      <div class="row">
+        <span class="seg" id="opt"><button data-o="A">A: Line Follower + plough</button><button data-o="B">B: Sumo v14</button></span>
+      </div>
+      <label class="small">Opponent
+        <select id="opp">
+          <option value="box">Shoebox (~300 g) - the default score</option>
+          <option value="A">Head-to-head final vs Option A</option>
+          <option value="B">Head-to-head final vs Option B</option>
+          <option value="none">Nothing (robot alone: must stay in 60 s)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="play" class="primary">Play</button>
+        <button id="reset">Reset</button>
+        <button id="newstart">New start (die)</button>
+        <span class="seg" id="speed"><button data-s="0.5">x0.5</button><button data-s="1" class="on">x1</button><button data-s="2">x2</button></span>
+      </div>
+      <div class="small muted" id="startinfo"></div>
+      <button id="copylink" class="small">Copy link to this run</button>
+    </section>
+    <section>
+      <h2>Match <span class="muted">(simulator = the judge)</span></h2>
+      <div class="grid4">
+        <div><div class="k">time</div><div class="v" id="t">0.0</div></div>
+        <div><div class="k">state</div><div class="v" id="state">-</div></div>
+        <div><div class="k">box / opp.</div><div class="v" id="oppst">in</div></div>
+        <div><div class="k">points</div><div class="v" id="score">-</div></div>
+      </div>
+      <div class="small muted">real-time factor <b id="rtf">-</b></div>
+    </section>
+    <section>
+      <h2>Sensors <span class="muted">what the firmware reads</span></h2>
+      <div id="sensors"></div>
+    </section>
+    <section>
+      <h2>Motors <span class="muted">L298N: what the firmware writes</span></h2>
+      <div id="motors"></div>
+    </section>
+    <section>
+      <h2>Serial Monitor <span class="muted">(state changes printed by the sketch)</span></h2>
+      <pre id="serial"></pre>
+    </section>
+    <footer class="small muted">
+      Real: the firmware (S16 sumo_fsm.ino, ROBOT_OPTION 'A' / 'B', compiled by arduino-cli, run by <a href="https://github.com/wokwi/avr8js">avr8js</a>).
+      Modelled (estimates, not measured on a real robot): masses, motor speed and force, tyre grip, floor friction, sensor values.
+      Contacts: <a href="https://rapier.rs">Rapier</a> (Apache-2.0), robots held flat on the floor.
+      <b>Not modelled:</b> the wedge / plough LIFTING the opponent, tipping, battery sag, echoes from anything but the opponent, room light.
+      <br><a href="./">S15 line-follower simulator</a>
+    </footer>
+  </aside>
+</div>
+<script type="module" src="js/sumo_app.js"></script>
+</body>
+</html>

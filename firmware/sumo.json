@@ -1,0 +1,15 @@
+{
+ "source": "L2/S16_sumo_challenge/code/sumo_fsm/sumo_fsm.ino",
+ "firmware": {
+  "sumo_A": {
+   "option": "A",
+   "flash": 4532,
+   "ram": 310
+  },
+  "sumo_B": {
+   "option": "B",
+   "flash": 4666,
+   "ram": 312
+  }
+ }
+}
