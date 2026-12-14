@@ -97,6 +97,27 @@ body.code #panel { width: 540px; }
 #editor { border: 1px solid #2d5378; border-radius: 6px; overflow: hidden; background: #fff; color: #111; }
 #editor .cm-editor { max-height: 55vh; }
 #editor .cm-scroller { overflow: auto; }
+/* T25: a clear frame (header + always-visible scrollbar), fixed height, page margin left/right to swipe the page,
+   and an Expand / Done full-screen mode (owner phone note 12-14: page scroll vs code scroll was unclear) */
+#editorwrap { border: 2px solid #19c3e6; border-radius: 8px; background: #0f2236; overflow: hidden; }
+#editorhead { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; background: #19354f; border-bottom: 1px solid #2d5378; }
+#editorhead #expandcode { margin-left: auto; min-height: 36px; min-width: 88px; }
+#editorwrap #editor { border: 0; border-radius: 0; }
+#editor .cm-editor { height: 420px; max-height: none; }
+#editor .cm-scroller { overflow-y: scroll; overscroll-behavior: contain; scrollbar-width: auto; scrollbar-color: #2d7fb8 #dfe6ee; }
+#editor .cm-scroller::-webkit-scrollbar { width: 12px; height: 10px; -webkit-appearance: none; }
+#editor .cm-scroller::-webkit-scrollbar-track { background: #dfe6ee; }
+#editor .cm-scroller::-webkit-scrollbar-thumb { background: #2d7fb8; border-radius: 6px; border: 2px solid #dfe6ee; }
+body.codefull { overflow: hidden; }
+body.codefull #editorwrap { position: fixed; inset: 0; z-index: 1000; border-radius: 0; border-width: 0; display: flex; flex-direction: column; }
+body.codefull #editorwrap #editor { flex: 1; min-height: 0; }
+body.codefull #editor .cm-editor { height: 100%; }
+body.codefull #expandcode { background: #19c3e6; color: #07121d; font-weight: 700; }
+#downloadcode { min-height: 44px; }
+/* phones hide native scrollbars (overlay, fade out): our own always-visible bar shows where you are in the code */
+#editor { position: relative; }
+#codebar { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 10px; background: #dfe6ee; pointer-events: none; z-index: 5; }
+#codebar div { position: absolute; left: 2px; right: 2px; background: #2d7fb8; border-radius: 4px; min-height: 18px; }
 #editor .cm-locked { background: #e3e7ec; color: #555; }
 #editor .cm-locked::after { content: " \1F512"; font-size: 11px; }
 #editor .cm-errline { background: #ffd9d2; }
@@ -111,5 +132,12 @@ body.code #panel { width: 540px; }
 @media (max-width: 800px) {
   body.code #panel { width: 100%; }
   body.code #view { height: 40vh; }
-  #editor .cm-editor { max-height: 60vh; }
+  /* phone: fixed height that leaves page above/below on screen, and 22 px page margin left/right to swipe the page */
+  #editorwrap { margin: 0 22px; }
+  #editor .cm-editor { height: min(52vh, 440px); }
+  body.codefull #editorwrap { margin: 0; }
+  #codebar.on { display: block; }
+  #editor .cm-scroller { scrollbar-width: none; }
+  #editor .cm-scroller::-webkit-scrollbar { display: none; }
+  #editor .cm-content { padding-right: 12px; }
 }

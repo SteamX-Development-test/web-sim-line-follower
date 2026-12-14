@@ -2699,8 +2699,28 @@ var Simulation = class {
     };
   }
 };
+var MAX_FRAME_S = 0.05;
+var FrameClock = class {
+  constructor(stepS = 1e-3) {
+    this.stepS = stepS;
+    this.carry = 0;
+  }
+  // wall seconds since the last frame x speed -> whole number of steps to run now
+  steps(dtWallS, speed = 1) {
+    const wall = Math.min(MAX_FRAME_S, Math.max(0, dtWallS || 0));
+    this.carry += wall * speed;
+    const n = Math.floor(this.carry / this.stepS + 1e-9);
+    this.carry -= n * this.stepS;
+    return n;
+  }
+  reset() {
+    this.carry = 0;
+  }
+};
 export {
   F_CPU,
+  FrameClock,
+  MAX_FRAME_S,
   MODEL,
   Simulation,
   Uno,
