@@ -41,6 +41,31 @@
       <button id="copylink" class="small">Copy link to this run</button>
     </section>
     <section>
+      <details id="codepanel">
+        <summary><b>Edit the code</b> <span class="muted small">- change the lesson sketch, compile it in this browser, run it</span></summary>
+        <div class="small muted codeintro" id="codeintro">This is the lesson sketch. <b>Compile + run</b> turns it into real Uno firmware right here (the same kind of compiler as the Arduino IDE) and uploads it to the Basic Bot. Grey lines with a lock are the <b>pin map</b>: they match how the robot is wired, so they can't be changed.</div>
+        <div id="editorwrap">
+          <div id="editorhead"><b>Code</b> <span class="muted small" id="codefile">sketch.ino</span>
+            <button id="expandcode" type="button" aria-pressed="false">Expand ⤢</button></div>
+          <div id="editor"><div id="codebar" aria-hidden="true"><div></div></div></div>
+        </div>
+        <div class="row">
+          <button id="compile" class="primary">Compile + run ▶</button>
+          <button id="resetcode">Reset to lesson code</button>
+          <button id="downloadcode">Download my code ⬇</button>
+        </div>
+        <div id="cprog" hidden role="status" aria-live="polite">
+          <ol id="cstages">
+            <li data-s="download">1 Download</li><li data-s="prepare">2 Prepare</li><li data-s="compile">3 Compile</li><li data-s="upload">4 Upload</li><li data-s="done">5 Done</li>
+          </ol>
+          <div id="cbar"><div id="cbarfill"></div></div>
+          <div id="cprogtext"></div>
+        </div>
+        <div id="cstatus" class="small"></div>
+        <ul id="cerrors"></ul>
+      </details>
+    </section>
+    <section>
       <h2>Run</h2>
       <div class="grid4">
         <div><div class="k">time</div><div class="v" id="t">0.0</div></div>

@@ -44,9 +44,9 @@ if (/[?&]lesson=L1S(18|19|20T?|21)(&|$)/i.test(location.search)) location.replac
     <section id="codesec">
       <details id="codepanel">
         <summary><b>Edit the code</b> <span class="muted small">- change the sketch, compile it in this browser, run it</span></summary>
-        <div class="small muted codeintro">This is the S15 kit sketch. <b>Compile + run</b> turns it into real Uno firmware right here (the same kind of compiler as the Arduino IDE) and uploads it to the robot. Grey lines with a lock are the <b>pin map</b>: they match how the robot is wired, so they can't be changed.</div>
+        <div class="small muted codeintro" id="codeintro">This is the S15 kit sketch. <b>Compile + run</b> turns it into real Uno firmware right here (the same kind of compiler as the Arduino IDE) and uploads it to the robot. Grey lines with a lock are the <b>pin map</b>: they match how the robot is wired, so they can't be changed.</div>
         <div id="editorwrap">
-          <div id="editorhead"><b>Code</b> <span class="muted small">pid_line.ino</span>
+          <div id="editorhead"><b>Code</b> <span class="muted small" id="codefile">pid_line.ino</span>
             <button id="expandcode" type="button" aria-pressed="false">Expand ⤢</button></div>
           <div id="editor"><div id="codebar" aria-hidden="true"><div></div></div></div>
         </div>
