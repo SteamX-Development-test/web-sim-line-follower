@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteamX L1 Basic Bot - browser simulator (real Uno firmware)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sumo basicbot">
+<div id="app">
+  <div id="view">
+    <canvas id="c3d"></canvas>
+    <div id="hud">
+      <div id="status">loading...</div>
+      <div class="cams">
+        <button data-cam="top" class="on">Top</button><button data-cam="follow">Follow</button><button data-cam="orbit">Orbit</button>
+      </div>
+    </div>
+    <div id="banner"></div>
+    <div id="help">drag = rotate, wheel = zoom (Top / Orbit). Keys: Space play/pause, R reset.</div>
+  </div>
+  <aside id="panel">
+    <header>
+      <div class="brand">SteamX <span id="sess">L1</span></div>
+      <h1 id="title">Basic Bot</h1>
+      <p class="sub">The <b>real lesson sketch</b> (compiled for the Uno, not changed) runs on an emulated ATmega328P inside the Basic Bot.</p>
+    </header>
+    <section>
+      <div class="row"><span class="seg" id="modes"></span></div>
+      <div class="goal">
+        <div class="goalhead" id="goalhead">Goal</div>
+        <div class="goaltext" id="goaltext"></div>
+        <div id="goalstate" class="goalstate">Press Play</div>
+      </div>
+      <div id="knobbox"></div>
+      <div class="row">
+        <button id="play" class="primary">Play</button>
+        <button id="reset">Reset</button>
+        <span class="seg" id="speed"><button data-s="0.5">x0.5</button><button data-s="1" class="on">x1</button><button data-s="2">x2</button></span>
+      </div>
+      <button id="copylink" class="small">Copy link to this run</button>
+    </section>
+    <section>
+      <h2>Run</h2>
+      <div class="grid4">
+        <div><div class="k">time</div><div class="v" id="t">0.0</div></div>
+        <div><div class="k" id="k1">-</div><div class="v" id="v1">-</div></div>
+        <div><div class="k" id="k2">-</div><div class="v" id="v2">-</div></div>
+        <div><div class="k" id="k3">-</div><div class="v" id="v3">-</div></div>
+      </div>
+      <div class="small muted">real-time factor <b id="rtf">-</b></div>
+    </section>
+    <section id="sensbox">
+      <h2>Line sensors <span class="muted">TCRT5000 DO, what the firmware reads</span></h2>
+      <div id="sensors"></div>
+    </section>
+    <section>
+      <h2>Motors <span class="muted">L298N: what the firmware writes</span></h2>
+      <div id="motors"></div>
+    </section>
+    <section>
+      <h2 id="logtitle">Serial Monitor</h2>
+      <pre id="serial"></pre>
+    </section>
+    <footer class="small muted">
+      Real: the firmware (the lesson sketch compiled by arduino-cli, run by <a href="https://github.com/wokwi/avr8js">avr8js</a>).
+      Measured from the LEGO model: wheel 43.2 mm, wheels 148 mm apart, sensors 32 mm ahead of the axle, 30 mm apart.
+      <b>Estimates</b> (not yet timed on a real Basic Bot): motor speed (0.44 m/s at PWM 255), motor lag, sensor levels. No wheel slip,
+      battery sag or caster drag: a real robot drifts more.
+      <br>Other sessions: <a href="?lesson=L1S19">S18/S19 drive</a> · <a href="?lesson=L1S20">S20 line follower</a> · <a href="?lesson=L1S21">S21 line racer</a> · <a href="./">L2 S15 simulator</a>
+    </footer>
+  </aside>
+</div>
+<script type="module" src="js/basicbot_app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+ "robot": "L1 Basic Bot (L1/_lego/basic_bot + sensor_bar)",
+ "firmware": {
+  "bb_motor_test": {
+   "lesson": "L1S18",
+   "source": "L1/S18_mobile_robot_build/code/motor_test/motor_test.ino",
+   "flash": 1570,
+   "ram": 9
+  },
+  "bb_drive_functions": {
+   "lesson": "L1S19",
+   "source": "L1/S19_differential_drive_functions/code/drive_functions/drive_functions.ino",
+   "flash": 1320,
+   "ram": 9
+  },
+  "bb_line_follower": {
+   "lesson": "L1S20",
+   "source": "L1/S20_line_follower/code/line_follower/line_follower.ino",
+   "flash": 1472,
+   "ram": 9
+  },
+  "bb_line_sensor_test": {
+   "lesson": "L1S20",
+   "source": "L1/S20_line_follower/code/line_sensor_test/line_sensor_test.ino",
+   "flash": 2052,
+   "ram": 218
+  },
+  "bb_line_racer": {
+   "lesson": "L1S21",
+   "source": "L1/S21_competition/code/line_racer/line_racer.ino",
+   "flash": 1506,
+   "ram": 9
+  }
+ }
+}

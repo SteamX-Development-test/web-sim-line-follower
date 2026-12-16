@@ -1,0 +1,59 @@
+{
+ "source": "examples/l1_basic_bot/project.py",
+ "parts_placed": 59,
+ "bodies": {
+  "body": {
+   "raw_triangles": 190008,
+   "visible_full": 113166,
+   "triangles": 21222,
+   "bbox_min_m": [
+    -0.0838,
+    -0.0601,
+    0.0004
+   ],
+   "bbox_max_m": [
+    0.039,
+    0.0601,
+    0.0681
+   ]
+  },
+  "wheel_left": {
+   "tyre_radius_mm": 21.6,
+   "wheel_centre_y_mm": 74.0,
+   "tyre_bottom_mm": 0.27,
+   "raw_triangles": 7062,
+   "visible_full": 5442,
+   "triangles": 2517,
+   "bbox_min_m": [
+    -0.0214,
+    0.052,
+    0.0003
+   ],
+   "bbox_max_m": [
+    0.0213,
+    0.0849,
+    0.0429
+   ]
+  },
+  "wheel_right": {
+   "tyre_radius_mm": 21.42,
+   "wheel_centre_y_mm": -74.0,
+   "tyre_bottom_mm": 0.27,
+   "raw_triangles": 7062,
+   "visible_full": 5444,
+   "triangles": 2517,
+   "bbox_min_m": [
+    -0.0214,
+    -0.0849,
+    0.0003
+   ],
+   "bbox_max_m": [
+    0.0213,
+    -0.052,
+    0.0429
+   ]
+  }
+ },
+ "glb_bytes": 1238376,
+ "total_triangles": 26256
+}
